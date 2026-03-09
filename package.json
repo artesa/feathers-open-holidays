@@ -1,0 +1,60 @@
+{
+  "name": "@artesa/feathers-open-holidays",
+  "type": "module",
+  "version": "0.0.0",
+  "description": "FeathersJS services for the OpenHolidays API",
+  "author": "fratzinger",
+  "license": "MIT",
+  "homepage": "https://github.com/artesa/feathers-open-holidays#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/artesa/feathers-open-holidays.git"
+  },
+  "bugs": {
+    "url": "https://github.com/artesa/feathers-open-holidays/issues"
+  },
+  "keywords": [
+    "feathers",
+    "feathersjs",
+    "holidays",
+    "open-holidays",
+    "openholidaysapi"
+  ],
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "lint": "eslint",
+    "test": "vitest",
+    "attw": "attw --pack . --ignore-rules cjs-resolves-to-esm",
+    "typecheck": "tsc --noEmit",
+    "version": "pnpm run build"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.2",
+    "@feathers-community/eslint-config": "^0.0.10",
+    "@feathersjs/errors": "^5.0.42",
+    "@feathersjs/feathers": "^5.0.42",
+    "@types/node": "^25.4.0",
+    "@typescript/native-preview": "7.0.0-dev.20260309.1",
+    "eslint": "^10.0.3",
+    "np": "^11.0.2",
+    "tsdown": "^0.21.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "open-holiday-js": "^1.0.3"
+  },
+  "peerDependencies": {
+    "@feathersjs/errors": "^5",
+    "@feathersjs/feathers": "^5"
+  }
+}

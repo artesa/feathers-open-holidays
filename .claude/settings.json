@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.openholidaysapi.org)",
+      "WebFetch(domain:dlurak.github.io)",
+      "Bash(pnpm test -- --run)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm build)",
+      "Bash(pnpm attw)"
+    ]
+  }
+}
