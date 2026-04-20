@@ -5,21 +5,23 @@ import { PublicHolidaysService } from '../../src/services/public-holidays.js'
 
 vi.mock('open-holiday-js')
 
+// Dates constructed the way open-holiday-js does it:
+// new Date(year, month - 1, day) — local time, not UTC
 const mockHolidays = [
   {
     id: 'christmas',
-    startDate: new Date('2024-12-25'),
-    endDate: new Date('2024-12-25'),
+    startDate: new Date(2024, 11, 25),
+    endDate: new Date(2024, 11, 25),
     type: 'Public' as const,
-    name: [{ language: 'EN', text: 'Christmas Day' }],
+    name: [{ language: 'DE', text: '1. Weihnachtstag' }],
     nationwide: true,
   },
   {
     id: 'new-year',
-    startDate: new Date('2024-01-01'),
-    endDate: new Date('2024-01-01'),
+    startDate: new Date(2024, 0, 1),
+    endDate: new Date(2024, 0, 1),
     type: 'Public' as const,
-    name: [{ language: 'EN', text: "New Year's Day" }],
+    name: [{ language: 'DE', text: 'Neujahr' }],
     nationwide: true,
   },
 ]
@@ -46,6 +48,20 @@ describe('PublicHolidaysService', () => {
       expect(result[0].startDate).toBe('2024-12-25')
       expect(result[0].endDate).toBe('2024-12-25')
       expect(result[0].id).toBe('christmas')
+    })
+
+    it('serializes dates as YYYY-MM-DD without timezone shift', async () => {
+      const result = await service.find({ query: requiredQuery })
+      // Neujahr: local Date(2024, 0, 1) must serialize to '2024-01-01'
+      // regardless of the machine's timezone
+      const neujahr = result.find((h) => h.id === 'new-year')!
+      expect(neujahr.startDate).toBe('2024-01-01')
+      expect(neujahr.endDate).toBe('2024-01-01')
+
+      // 1. Weihnachtstag: local Date(2024, 11, 25) must serialize to '2024-12-25'
+      const weihnachten = result.find((h) => h.id === 'christmas')!
+      expect(weihnachten.startDate).toBe('2024-12-25')
+      expect(weihnachten.endDate).toBe('2024-12-25')
     })
 
     it('passes all filters to the SDK', async () => {

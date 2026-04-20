@@ -6,7 +6,8 @@
       "Bash(pnpm test -- --run)",
       "Bash(pnpm typecheck)",
       "Bash(pnpm build)",
-      "Bash(pnpm attw)"
+      "Bash(pnpm attw)",
+      "Bash(npx vitest:*)"
     ]
   }
 }
