@@ -115,4 +115,19 @@ describe('serializeHoliday', () => {
     expect(result.endDate).toBe('2024-12-25')
     expect(result.id).toBe('1')
   })
+
+  it('serializes local dates as YYYY-MM-DD strings', () => {
+    // open-holiday-js creates dates via new Date(year, month, day) which is local time
+    const holiday = {
+      id: '2',
+      startDate: new Date(2024, 11, 25),
+      endDate: new Date(2024, 11, 31),
+      name: [{ language: 'EN', text: 'Holiday' }],
+      type: 'Public' as const,
+      nationwide: true,
+    }
+    const result = serializeHoliday(holiday)
+    expect(result.startDate).toBe('2024-12-25')
+    expect(result.endDate).toBe('2024-12-31')
+  })
 })

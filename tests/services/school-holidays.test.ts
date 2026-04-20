@@ -5,22 +5,24 @@ import { SchoolHolidaysService } from '../../src/services/school-holidays.js'
 
 vi.mock('open-holiday-js')
 
+// Dates constructed the way open-holiday-js does it:
+// new Date(year, month - 1, day) — local time, not UTC
 const mockHolidays = [
   {
     id: 'summer',
-    startDate: new Date('2024-07-01'),
-    endDate: new Date('2024-08-31'),
+    startDate: new Date(2024, 6, 1),
+    endDate: new Date(2024, 7, 31),
     type: 'School' as const,
-    name: [{ language: 'EN', text: 'Summer Holidays' }],
+    name: [{ language: 'DE', text: 'Sommerferien' }],
     nationwide: false,
     subdivisions: [{ code: 'DE-BY', shortName: 'BY' }],
   },
   {
     id: 'christmas',
-    startDate: new Date('2024-12-23'),
-    endDate: new Date('2025-01-03'),
+    startDate: new Date(2024, 11, 23),
+    endDate: new Date(2025, 0, 3),
     type: 'School' as const,
-    name: [{ language: 'EN', text: 'Christmas Holidays' }],
+    name: [{ language: 'DE', text: 'Weihnachtsferien' }],
     nationwide: false,
     subdivisions: [{ code: 'DE-BY', shortName: 'BY' }],
   },
