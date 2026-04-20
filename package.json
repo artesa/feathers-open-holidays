@@ -1,7 +1,7 @@
 {
   "name": "@artesa/feathers-open-holidays",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "FeathersJS services for the OpenHolidays API",
   "author": "fratzinger",
   "license": "MIT",
